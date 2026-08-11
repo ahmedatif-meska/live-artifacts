@@ -15,6 +15,7 @@ import {
 } from './store.js';
 import * as api from './api.js';
 import { initAuthUI, openGate, closeGate, resetGate, signOut, adoptSession, isGateOpen } from './auth.js';
+import { initChatWidget, showChatWidget, hideChatWidget } from './chatWidget.js';
 import {
   renderAll, renderChrome, renderBoard, applyTheme,
   openMenu, closeMenu, openOverlay, closeOverlays
@@ -124,6 +125,7 @@ async function enterApp(session){
   renderAll();
   subscribeBoard(state.activeBoardId);
   subscribeInbox();
+  showChatWidget();
   if (!booted){ booted = true; offerLegacyImport(); }
 }
 
@@ -139,6 +141,7 @@ function leaveApp(){
   renderAll();
   resetGate();
   openGate();
+  hideChatWidget();
 }
 
 /* ============================================================
@@ -417,6 +420,7 @@ setReloaders({
 });
 
 initAuthUI();
+initChatWidget();
 initModals();
 initDragDrop();
 loadPrefs();

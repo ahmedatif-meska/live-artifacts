@@ -364,6 +364,39 @@ html[data-theme="dark"] .toast{background:#2A2F40;}
 .scrim.open{display:block;}
 
 /* ============================================================
+   9. CHAT WIDGET
+   ============================================================ */
+.chat-widget{position:fixed;right:var(--s3);bottom:var(--s3);z-index:310;display:flex;flex-direction:column;align-items:flex-end;gap:12px;}
+.chat-launcher{width:56px;height:56px;border-radius:50%;background:linear-gradient(140deg,var(--purple),#A29BFE);color:#fff;display:grid;place-items:center;box-shadow:var(--sh-3);transition:transform .18s var(--ease);}
+.chat-launcher:hover{transform:scale(1.06);}
+.chat-launcher .icon{width:24px;height:24px;}
+.chat-widget.open .chat-launcher{transform:scale(.9);}
+.chat-panel{display:none;flex-direction:column;width:360px;max-width:calc(100vw - 32px);height:500px;max-height:calc(100vh - 120px);background:var(--card);border-radius:var(--r-xl);box-shadow:var(--sh-3);overflow:hidden;animation:chatIn .22s var(--ease);}
+.chat-widget.open .chat-panel{display:flex;}
+@keyframes chatIn{from{opacity:0;transform:translateY(16px) scale(.97);}to{opacity:1;transform:none;}}
+.chat-head{display:flex;align-items:center;justify-content:space-between;padding:14px var(--s2);border-bottom:1px solid var(--border);flex:none;}
+.chat-head-title{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px;}
+.chat-head-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-soft);}
+.chat-close{color:var(--text-2);padding:4px;border-radius:var(--r-sm);}
+.chat-close:hover{background:var(--gray);color:var(--text);}
+.chat-body{flex:1;overflow-y:auto;padding:var(--s2);display:flex;flex-direction:column;gap:10px;}
+.chat-msg{max-width:85%;padding:9px 12px;border-radius:var(--r-lg);font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;}
+.chat-msg.bot{align-self:flex-start;background:var(--gray);color:var(--text);border-bottom-left-radius:4px;}
+.chat-msg.user{align-self:flex-end;background:var(--purple);color:#fff;border-bottom-right-radius:4px;}
+.chat-msg.error{align-self:flex-start;background:var(--red-soft);color:var(--red);border-bottom-left-radius:4px;}
+.chat-msg.typing{align-self:flex-start;background:var(--gray);color:var(--text-3);}
+.chat-input-row{display:flex;gap:8px;padding:var(--s2);border-top:1px solid var(--border);flex:none;}
+.chat-input-row input{flex:1;background:var(--gray);border:1px solid var(--border);border-radius:var(--r-full);padding:10px 14px;font-size:13.5px;color:var(--text);}
+.chat-input-row input:focus-visible{outline:2px solid var(--purple);outline-offset:1px;}
+.chat-send{width:38px;height:38px;flex:none;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;transition:background .15s,opacity .15s;}
+.chat-send:hover{background:var(--purple-dark);}
+.chat-send:disabled{opacity:.5;cursor:default;}
+@media (max-width:520px){
+  .chat-panel{width:calc(100vw - 24px);height:calc(100vh - 140px);}
+  .chat-widget{right:12px;bottom:12px;}
+}
+
+/* ============================================================
    8. RESPONSIVE
    ============================================================ */
 @media (max-width:1080px){
@@ -671,6 +704,29 @@ html[data-theme="dark"] .toast{background:#2A2F40;}
 
 <div class="menu" id="menu"></div>
 <div class="toasts" id="toasts"></div>
+
+<!-- ===== AI CHAT WIDGET ===== -->
+<div class="chat-widget" id="chatWidget" hidden>
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-head">
+      <div class="chat-head-title">
+        <div class="chat-head-dot"></div>
+        <span>Flowlane Assistant</span>
+      </div>
+      <button class="chat-close" id="chatClose" aria-label="Close assistant"><svg class="icon icon-sm"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msg bot">Hi! Ask me anything — I can search your knowledge base for answers.</div>
+    </div>
+    <form class="chat-input-row" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Ask a question…" autocomplete="off" maxlength="2000" />
+      <button type="submit" class="chat-send" id="chatSend" aria-label="Send message"><svg class="icon icon-sm"><use href="#i-up"/></svg></button>
+    </form>
+  </div>
+  <button class="chat-launcher" id="chatLauncher" aria-label="Open assistant" title="Ask the assistant">
+    <svg class="icon"><use href="#i-msg"/></svg>
+  </button>
+</div>
 
 <script type="module" src="js/main.js"></script>
 </body>
